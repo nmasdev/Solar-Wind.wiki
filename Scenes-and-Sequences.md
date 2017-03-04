@@ -114,4 +114,23 @@ a) It doesn't *have* to be a child of the _scene_, but it should be
 a) Drag your TextAsset containing the stage directions from the asset browser into the "Sequence File" slot in the inspector  
 
 ### Branching isn't just for git!
-Each sequence can lead to a choice which has multiple outcomes! There is also a default action for each sequence.
+Each sequence can lead to a choice which has multiple outcomes! There is also a default action for each sequence. These choices can lead to new sequences, or call functions on other objects.
+
+To add a dialog choice to the sequence:  
+
+1. Increase the size of the "Dialog Options" array to however many options you want
+2. For each choice:  
+a) Provide the line of dialog for the choice (required)  
+b) Drag the sequence GameObject to transition to into the slot (optional)  
+c) Attach any event listeners which should be invoked with this choice (optional)
+
+The default action is the same, but doesn't need a "Choice Text".  
+**Note:** If no sequence is provided to any choice or the default action, the _scene_ will end after this sequence.
+
+
+### Hook up your _scene_
+Once you have your sequences, drag the initial sequence GameObject from the scene onto the "Starting Sequence" slot on the _scene_'s inspector.
+You can provide additional events for when the scene ends, if these actions should be performed no matter what sequence the scene ends with.
+
+### Starting a scene
+Once a scene has been fully set up, all you need to do to start it is call it's `StartScene()` function. This can easily be done by another script in the scene. All you need is a reference to the _scene_ you wish to start.
