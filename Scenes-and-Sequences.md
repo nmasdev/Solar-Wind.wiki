@@ -1,5 +1,12 @@
 # Scenes and Sequences - Your narrative toolkit
 
+## Table of Contents
+* [Getting Started](#getting-started)
+* [Spikes](#building-your-set)
+* [Actors](#casting-call)
+* [Sequence File](#telling-a-story)
+* [Sequences](#sequence-prefab)
+
 ## The Scene
 > 'twas a dark and stormy night
 
@@ -18,7 +25,8 @@ If you want your actors to move about in the scene, we'll need some way of telli
 
 Spikes are markers which tell actors where to stand. We'll go over how to tell actors to stand at a spike later.  
 
-1. Drag a Spike prefab into your **scene** from "Prefabs/Narrative"
+1. Drag a Spike prefab into your **scene** from "Prefabs/Narrative"  
+a) It doesn't *have* to be a child of the _scene_, but it should be  
 2. Position your spike where you want the actor to stand. (Keep in mind that the actor will attempt to path to that location, and might not make it exactly there.)
 3. Add the spike to the "Spikes" array in the _scene_.  
 a) Expand the array length by however many spikes you are adding.  
@@ -98,3 +106,12 @@ Some of these may not yet be implemented. Unimplemented directions will produce 
 
 ### Sequence Prefab
 Now that you have the story you want to tell, it's time to add that sequence to the _scene_
+
+1. Drag a "Sequence" prefab into your _scene_ from "Prefabs/Narrative"  
+a) It doesn't *have* to be a child of the _scene_, but it should be  
+2. Give it a descriptive name, you'll be referencing it again in a bit
+3. Give it the sequence file to play  
+a) Drag your TextAsset containing the stage directions from the asset browser into the "Sequence File" slot in the inspector  
+
+### Branching isn't just for git!
+Each sequence can lead to a choice which has multiple outcomes! There is also a default action for each sequence.
